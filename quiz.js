@@ -1,14 +1,17 @@
 function checkAnswer() {
-    let correctAnswer = "4";
+    const correctAnswer = "4";
 
-    let userAnswer =document.querySelector('input[name="quiz"]:checked').value;
-
-    if (userAnswer === correctAnswer){
-        document.getElementById("feedback").textContent = "Correct! Well Done.";
-    }
-    else {
-        document.getElementById("feedback").textContent = "That`s incorrect. Try again!"
+    const selectedRadio = document.querySelector('input[name="quiz"]:checked');
+    const userAnswer = selectedRadio ? selectedRadio.value : null;
+    
+    const feedbackElement = document.getElementById('feedback');
+    
+    if (userAnswer === correctAnswer) {
+        feedbackElement.textContent = "Correct! Well done.";
+    } else {
+        feedbackElement.textContent = "That's incorrect. Try again!";
     }
 }
 
-document.getElementById("feedback").addEventListener("click" , checkAnswer);
+const submitButton = document.getElementById('submit-answer');
+submitButton.addEventListener('click', checkAnswer);
